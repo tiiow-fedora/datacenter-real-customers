@@ -115,7 +115,23 @@ Two different mechanisms, because the game exposes these three things very diffe
 | `GetColorForCustomerId` → `Color` | base sign borders, UI accents |
 | `GetColorForCustomerIdFloat4` → `float4` | managed callers of the float4 colour |
 
-> **Packets are a known gap.** The blobs travelling the cables carry their colour in `PacketComponent.color`, baked in when `PacketSpawnerSystem.SpawnPacket` creates the entity. That system is a Burst-compiled `ISystem`, so Burst emits its own native copy of the colour helper and never calls the managed method the patch is attached to — the patch does fire (confirmed by probe), just not for packet spawning. `CustomerColor` keeps no static palette to overwrite either; the values are constants in the method body. Packets therefore keep the game's original per-customer colours.
+**Packets — raw ECS writes, because Burst blocks everything else.** The blobs travelling the cables are DOTS entities whose colour is baked in when `PacketSpawnerSystem.SpawnPacket` creates them. That system is a Burst-compiled `ISystem`: Burst runs its own native copy of the colour helper, so the Harmony patch above never applies to packet spawning. (Verified — a patch on `SpawnPacket` bound without a single warning and never fired.) `CustomerColor` has no static palette to overwrite either; its colours are constants in the method body.
+
+So the mod rewrites the component data instead. Two things are easy to get wrong here, and both cost a debugging round:
+
+**Write the component that actually renders.** A packet entity carries *both* `PacketComponent.color` and `Unity.Rendering.HDRPMaterialPropertyBaseColor`. The first is the gameplay-side value; the renderer reads the second. Writing only `PacketComponent.color` succeeds, changes nothing on screen, and looks like the ECS layer failing when it hasn't. This game is **HDRP**, so it is `HDRPMaterialPropertyBaseColor`, not the `URP…` variant most DOTS examples use. The value is the colour helper's output verbatim — no linear/sRGB conversion.
+
+**Avoid generics entirely.** The obvious ECS accessors are all generic over the component type, which is a trap under IL2CPP: it is AOT-compiled, so a generic instantiation the game itself never uses may not exist to call at all. Unity.Entities also exposes a fully non-generic path, which is what this uses:
+
+```
+TypeManager.GetTypeIndex(Type)  ->  ComponentType.ReadWrite(TypeIndex)
+  ->  EntityManager.CreateEntityQuery(ComponentType[])
+  ->  EntityManager.GetComponentDataRawRW(entity, typeIndex)  ->  void*
+```
+
+The raw pointers are cast to the blittable generated structs, so field offsets come from the interop types rather than hardcoded numbers. It runs each frame (packets spawn continuously), skips packets already carrying the right colour, and self-disables with a single log line if any call throws rather than spamming or risking a crash.
+
+If you ever need to find where a value like this lives, `EntityManager.GetComponentTypes(entity, allocator)` plus `TypeManager.GetType(typeIndex)` dumps an entity's whole component list by name — that is how the render component above was identified.
 
 **Names and logos — direct field writes.** These *cannot* be patched. Il2CppInterop generates `CustomerItem.customerName` and `.logo` as field accessors with no managed body, and Harmony refuses them:
 

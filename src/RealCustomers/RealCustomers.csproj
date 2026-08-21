@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RealCustomers</AssemblyName>
     <RootNamespace>RealCustomers</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <EnableDefaultItems>true</EnableDefaultItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Override with:  dotnet build -p:GameDir="D:\path\to\Data Center" -->
@@ -27,6 +27,10 @@
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Il2Cpp)\UnityEngine.ImageConversionModule.dll</HintPath></Reference>
     <Reference Include="Unity.Mathematics"><HintPath>$(Il2Cpp)\Unity.Mathematics.dll</HintPath></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(Il2Cpp)\UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="Unity.Entities"><HintPath>$(Il2Cpp)\Unity.Entities.dll</HintPath></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(Il2Cpp)\Unity.Collections.dll</HintPath></Reference>
+    <Reference Include="Unity.Burst"><HintPath>$(Il2Cpp)\Unity.Burst.dll</HintPath></Reference>
+    <Reference Include="Unity.Entities.Graphics"><HintPath>$(Il2Cpp)\Unity.Entities.Graphics.dll</HintPath></Reference>
   </ItemGroup>
 
   <ItemGroup>

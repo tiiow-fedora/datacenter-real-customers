@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.0.0", "tiiow-fedora")]
+[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.1.0", "tiiow-fedora")]
 [assembly: MelonGame("Waseku", "Data Center")]
 
 namespace RealCustomers;
@@ -45,6 +45,10 @@ public class Mod : MelonMod
 
     public override void OnUpdate()
     {
+        // Packets spawn continuously and carry their colour per-entity, so this
+        // has to run every frame to catch them as they appear.
+        PacketColors.Tick();
+
         // ScriptableObjects can stream in after a scene reports ready, so keep
         // sweeping cheaply until every id in the pack has been seen.
         if (Defs.Count == 0 || _applied >= Defs.Count) return;
@@ -179,12 +183,10 @@ public class Mod : MelonMod
     }
 }
 
-// Both overloads are real static methods, so Harmony binds cleanly.
-//
-// Note this does NOT recolour the packets travelling the cables. Their colour
-// lives in PacketComponent.color, written when PacketSpawnerSystem.SpawnPacket
-// builds the entity; that system is a Burst-compiled ISystem, so Burst uses its
-// own native copy of the helper and never calls the managed method patched here.
+// Both overloads are real static methods, so Harmony binds cleanly. This covers
+// managed callers only - sign borders and UI accents. Packet entities are spawned
+// from a Burst-compiled system that never calls these, and are handled separately
+// by PacketColors, which writes their render component directly.
 
 [HarmonyPatch(typeof(Il2Cpp.CustomerColor), nameof(Il2Cpp.CustomerColor.GetColorForCustomerId))]
 internal static class Patch_Color
