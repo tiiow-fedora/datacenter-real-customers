@@ -113,7 +113,9 @@ Two different mechanisms, because the game exposes these three things very diffe
 | patched | effect |
 |---|---|
 | `GetColorForCustomerId` → `Color` | base sign borders, UI accents |
-| `GetColorForCustomerIdFloat4` → `float4` | feeds `PacketComponent.color`, so the packets travelling the cables take the customer colour too |
+| `GetColorForCustomerIdFloat4` → `float4` | managed callers of the float4 colour |
+
+> **Packets are a known gap.** The blobs travelling the cables carry their colour in `PacketComponent.color`, baked in when `PacketSpawnerSystem.SpawnPacket` creates the entity. That system is a Burst-compiled `ISystem`, so Burst emits its own native copy of the colour helper and never calls the managed method the patch is attached to — the patch does fire (confirmed by probe), just not for packet spawning. `CustomerColor` keeps no static palette to overwrite either; the values are constants in the method body. Packets therefore keep the game's original per-customer colours.
 
 **Names and logos — direct field writes.** These *cannot* be patched. Il2CppInterop generates `CustomerItem.customerName` and `.logo` as field accessors with no managed body, and Harmony refuses them:
 

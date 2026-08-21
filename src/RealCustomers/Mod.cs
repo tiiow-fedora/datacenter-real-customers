@@ -179,9 +179,12 @@ public class Mod : MelonMod
     }
 }
 
-// Both overloads are real static methods, so Harmony binds cleanly. The float4
-// one feeds the DOTS packet entities (PacketComponent.color is baked at spawn),
-// which is why the travelling packets pick up the customer colour too.
+// Both overloads are real static methods, so Harmony binds cleanly.
+//
+// Note this does NOT recolour the packets travelling the cables. Their colour
+// lives in PacketComponent.color, written when PacketSpawnerSystem.SpawnPacket
+// builds the entity; that system is a Burst-compiled ISystem, so Burst uses its
+// own native copy of the helper and never calls the managed method patched here.
 
 [HarmonyPatch(typeof(Il2Cpp.CustomerColor), nameof(Il2Cpp.CustomerColor.GetColorForCustomerId))]
 internal static class Patch_Color
