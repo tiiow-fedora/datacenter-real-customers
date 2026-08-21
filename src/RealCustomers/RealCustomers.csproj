@@ -26,6 +26,7 @@
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(Il2Cpp)\UnityEngine.CoreModule.dll</HintPath></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Il2Cpp)\UnityEngine.ImageConversionModule.dll</HintPath></Reference>
     <Reference Include="Unity.Mathematics"><HintPath>$(Il2Cpp)\Unity.Mathematics.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Il2Cpp)\UnityEngine.UI.dll</HintPath></Reference>
   </ItemGroup>
 
   <ItemGroup>

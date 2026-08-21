@@ -106,15 +106,29 @@ dotnet run --project tools/Inspect -- "<game>/MelonLoader/Il2CppAssemblies" Cust
 
 ## How it works
 
-Three Harmony postfixes on the game's own accessors, so timing of asset loading never matters:
+Two different mechanisms, because the game exposes these three things very differently.
+
+**Colours — Harmony patches.** `CustomerColor.GetColorForCustomerId` and its `…Float4` sibling are ordinary static methods, so postfixes bind cleanly:
 
 | patched | effect |
 |---|---|
-| `CustomerItem.customerName` (getter) | returns the override for `customerID` |
-| `CustomerItem.logo` (getter) | returns a `Sprite` built from the pack PNG, built once and cached |
-| `CustomerColor.GetColorForCustomerId` / `…Float4` | returns the override colour |
+| `GetColorForCustomerId` → `Color` | base sign borders, UI accents |
+| `GetColorForCustomerIdFloat4` → `float4` | feeds `PacketComponent.color`, so the packets travelling the cables take the customer colour too |
+
+**Names and logos — direct field writes.** These *cannot* be patched. Il2CppInterop generates `CustomerItem.customerName` and `.logo` as field accessors with no managed body, and Harmony refuses them:
+
+```
+Failed to init IL2CPP patch backend for ... CustomerItem::get_customerName()
+... is a field accessor, it can't be patched.
+```
+
+So the mod enumerates `Resources.FindObjectsOfTypeAll<CustomerItem>()` and writes the fields on the ScriptableObjects instead — writing an accessor is fine, only interception isn't. It applies on scene init and re-sweeps every 2 s until all ids in the pack have been seen, since ScriptableObjects can stream in after a scene reports ready.
+
+`CustomerBase` copies the sprite into a UI `Image` inside `SetUpBase`, so bases that spawned *before* the overrides landed are re-pointed at their (now patched) `CustomerItem` by the same sweep. That matters if you add the mod to an existing save.
 
 Sprites are created with `HideFlags.HideAndDontSave` and held in a static list so Unity never unloads them.
+
+> On the base signs the customer name is part of the logo artwork, not separate text — replacing the logo is what changes the sign. `CustomerCard` (the selection screen) is the one place the name renders as its own text field.
 
 ## Licence
 

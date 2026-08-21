@@ -13,6 +13,11 @@ class P {
     files = files.GroupBy(f => Path.GetFileName(f)).Select(g => g.First()).ToList();
     var mlc = new MetadataLoadContext(new PathAssemblyResolver(files));
     var asm = mlc.LoadFromAssemblyPath(Path.Combine(dir, "Assembly-CSharp.dll"));
+    if (a.Length > 1 && a[1] == "--list") {
+      foreach (var t in asm.GetTypes().Where(x => a.Skip(2).Any(k => x.Name.Contains(k, StringComparison.OrdinalIgnoreCase))).OrderBy(x=>x.FullName))
+        Console.WriteLine("  " + t.FullName);
+      return;
+    }
     foreach (var tn in a.Skip(1)) {
       var t = asm.GetTypes().FirstOrDefault(x => x.Name == tn);
       if (t == null) { Console.WriteLine($"### {tn}: NOT FOUND"); continue; }

@@ -18,6 +18,13 @@ public class Mod : MelonMod
     private static readonly Dictionary<int, Sprite> _sprites = new();
     private static readonly List<UnityEngine.Object> _keepAlive = new();
 
+    // CustomerItem.customerName / .logo are IL2CPP field accessors, so Harmony
+    // cannot patch their getters ("is a field accessor, it can't be patched").
+    // The fields are written directly on the ScriptableObjects instead. Colours
+    // stay on a Harmony patch because GetColorForCustomerId is a real method.
+    private static int _applied;
+    private static float _nextSweep;
+
     public override void OnInitializeMelon()
     {
         Log = LoggerInstance;
@@ -25,14 +32,104 @@ public class Mod : MelonMod
 
         try
         {
-            var pack = CustomerPack.LoadOrCreate(_root);
-            foreach (var d in pack) Defs[d.Id] = d;
+            foreach (var d in CustomerPack.LoadOrCreate(_root)) Defs[d.Id] = d;
             Log.Msg($"loaded {Defs.Count} customer overrides from {_root}");
         }
         catch (Exception e)
         {
             Log.Error($"failed to load customer pack: {e}");
         }
+    }
+
+    public override void OnSceneWasInitialized(int buildIndex, string sceneName) => Apply();
+
+    public override void OnUpdate()
+    {
+        // ScriptableObjects can stream in after a scene reports ready, so keep
+        // sweeping cheaply until every id in the pack has been seen.
+        if (Defs.Count == 0 || _applied >= Defs.Count) return;
+        if (Time.realtimeSinceStartup < _nextSweep) return;
+        _nextSweep = Time.realtimeSinceStartup + 2f;
+        Apply();
+    }
+
+    private static void Apply()
+    {
+        if (Defs.Count == 0) return;
+
+        Il2CppArrayBase<Il2Cpp.CustomerItem> items;
+        try
+        {
+            items = Resources.FindObjectsOfTypeAll<Il2Cpp.CustomerItem>();
+        }
+        catch (Exception e)
+        {
+            Log.Error($"could not enumerate CustomerItems: {e.Message}");
+            return;
+        }
+        if (items == null) return;
+
+        var seen = 0;
+        foreach (var item in items)
+        {
+            if (item == null) continue;
+            if (!Defs.TryGetValue(item.customerID, out var def)) continue;
+            seen++;
+
+            if (!string.IsNullOrEmpty(def.Name) && item.customerName != def.Name)
+                item.customerName = def.Name;
+
+            var sprite = SpriteFor(item.customerID);
+            if (sprite != null && item.logo != sprite)
+                item.logo = sprite;
+        }
+
+        if (seen > _applied)
+        {
+            _applied = seen;
+            Log.Msg($"applied {_applied}/{Defs.Count} customer overrides");
+        }
+
+        RefreshLiveBases();
+    }
+
+    /// <summary>
+    /// CustomerBase copies the sprite into a UI Image inside SetUpBase, so bases
+    /// that spawned before the overrides landed still show the old art. Re-point
+    /// each live base's Image at its (now patched) CustomerItem.
+    /// </summary>
+    private static void RefreshLiveBases()
+    {
+        Il2CppArrayBase<Il2Cpp.CustomerBase> bases;
+        try
+        {
+            bases = Resources.FindObjectsOfTypeAll<Il2Cpp.CustomerBase>();
+        }
+        catch (Exception e)
+        {
+            Log.Error($"could not enumerate CustomerBases: {e.Message}");
+            return;
+        }
+        if (bases == null) return;
+
+        var fixedUp = 0;
+        foreach (var b in bases)
+        {
+            if (b == null) continue;
+            var item = b.customerItem;
+            var img = b.customerLogo;
+            if (item == null || img == null) continue;
+            if (!Defs.ContainsKey(item.customerID)) continue;
+
+            var want = item.logo;
+            if (want != null && img.sprite != want)
+            {
+                img.sprite = want;
+                fixedUp++;
+            }
+        }
+
+        if (fixedUp > 0) Log.Msg($"refreshed {fixedUp} live customer base sign(s)");
     }
 
     /// <summary>
@@ -82,28 +179,9 @@ public class Mod : MelonMod
     }
 }
 
-// The game reads these every time it draws a customer card / base sign, so
-// patching the getters sidesteps any question of when the ScriptableObjects load.
-
-[HarmonyPatch(typeof(Il2Cpp.CustomerItem), nameof(Il2Cpp.CustomerItem.customerName), MethodType.Getter)]
-internal static class Patch_Name
-{
-    private static void Postfix(Il2Cpp.CustomerItem __instance, ref string __result)
-    {
-        if (Mod.Defs.TryGetValue(__instance.customerID, out var d) && !string.IsNullOrEmpty(d.Name))
-            __result = d.Name;
-    }
-}
-
-[HarmonyPatch(typeof(Il2Cpp.CustomerItem), nameof(Il2Cpp.CustomerItem.logo), MethodType.Getter)]
-internal static class Patch_Logo
-{
-    private static void Postfix(Il2Cpp.CustomerItem __instance, ref Sprite __result)
-    {
-        var s = Mod.SpriteFor(__instance.customerID);
-        if (s != null) __result = s;
-    }
-}
+// Both overloads are real static methods, so Harmony binds cleanly. The float4
+// one feeds the DOTS packet entities (PacketComponent.color is baked at spawn),
+// which is why the travelling packets pick up the customer colour too.
 
 [HarmonyPatch(typeof(Il2Cpp.CustomerColor), nameof(Il2Cpp.CustomerColor.GetColorForCustomerId))]
 internal static class Patch_Color
