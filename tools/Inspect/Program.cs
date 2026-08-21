@@ -1,0 +1,27 @@
+using System.Reflection;
+class P {
+  static void Main(string[] a) {
+    var dir = a[0];
+    var files = Directory.GetFiles(dir, "*.dll").ToList();
+    // MetadataLoadContext needs a real corlib; Il2Cppmscorlib is not one.
+    var rt = System.Runtime.InteropServices.RuntimeEnvironment.GetRuntimeDirectory();
+    files.AddRange(Directory.GetFiles(rt, "*.dll"));
+    var ml = Path.Combine(dir, "..", "net6");
+    if (Directory.Exists(ml)) files.AddRange(Directory.GetFiles(ml, "*.dll"));
+    var dep = Path.Combine(dir, "..", "Dependencies");
+    if (Directory.Exists(dep)) files.AddRange(Directory.GetFiles(dep, "*.dll", SearchOption.AllDirectories));
+    files = files.GroupBy(f => Path.GetFileName(f)).Select(g => g.First()).ToList();
+    var mlc = new MetadataLoadContext(new PathAssemblyResolver(files));
+    var asm = mlc.LoadFromAssemblyPath(Path.Combine(dir, "Assembly-CSharp.dll"));
+    foreach (var tn in a.Skip(1)) {
+      var t = asm.GetTypes().FirstOrDefault(x => x.Name == tn);
+      if (t == null) { Console.WriteLine($"### {tn}: NOT FOUND"); continue; }
+      Console.WriteLine($"### {t.FullName}  (base {t.BaseType?.Name})");
+      foreach (var f in t.GetFields(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static))
+        Console.WriteLine($"    field  {(f.IsStatic?"static ":"")}{f.FieldType.Name} {f.Name}");
+      foreach (var m in t.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly))
+        Console.WriteLine($"    method {(m.IsStatic?"static ":"")}{m.ReturnType.Name} {m.Name}({string.Join(", ", m.GetParameters().Select(p=>p.ParameterType.Name+" "+p.Name))})");
+      Console.WriteLine();
+    }
+  }
+}

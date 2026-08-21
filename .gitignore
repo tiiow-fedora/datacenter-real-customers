@@ -1,0 +1,9 @@
+# build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# local
+*.log

@@ -1,0 +1,206 @@
+[
+  {
+    "id": 0,
+    "name": "Xerox",
+    "color": "ED1C24",
+    "logo": "00_Xerox.png"
+  },
+  {
+    "id": 1,
+    "name": "Ricoh",
+    "color": "A01318",
+    "logo": "01_Ricoh.png"
+  },
+  {
+    "id": 2,
+    "name": "Canon",
+    "color": "700000",
+    "logo": "02_Canon.png"
+  },
+  {
+    "id": 3,
+    "name": "HP",
+    "color": "0096D6",
+    "logo": "03_HP.png"
+  },
+  {
+    "id": 4,
+    "name": "HPE",
+    "color": "01A982",
+    "logo": "04_HPE.png"
+  },
+  {
+    "id": 5,
+    "name": "Airbnb",
+    "color": "FF5A5F",
+    "logo": "05_Airbnb.png"
+  },
+  {
+    "id": 6,
+    "name": "Discord",
+    "color": "5865F2",
+    "logo": "06_Discord.png"
+  },
+  {
+    "id": 7,
+    "name": "Spotify",
+    "color": "28E16A",
+    "logo": "07_Spotify.png"
+  },
+  {
+    "id": 8,
+    "name": "Uber",
+    "color": "0D4DC4",
+    "logo": "08_Uber.png"
+  },
+  {
+    "id": 9,
+    "name": "Salesforce",
+    "color": "00A1E0",
+    "logo": "09_Salesforce.png"
+  },
+  {
+    "id": 10,
+    "name": "Electronic Arts",
+    "color": "FF2828",
+    "logo": "10_Electronic_Arts.png"
+  },
+  {
+    "id": 11,
+    "name": "Nintendo",
+    "color": "C70010",
+    "logo": "11_Nintendo.png"
+  },
+  {
+    "id": 12,
+    "name": "Epic Games",
+    "color": "45A1FF",
+    "logo": "12_Epic_Games.png"
+  },
+  {
+    "id": 13,
+    "name": "Steam",
+    "color": "83CCF6",
+    "logo": "13_Steam.png"
+  },
+  {
+    "id": 14,
+    "name": "Roblox",
+    "color": "EC5E58",
+    "logo": "14_Roblox.png"
+  },
+  {
+    "id": 15,
+    "name": "Sony",
+    "color": "003791",
+    "logo": "15_Sony.png"
+  },
+  {
+    "id": 16,
+    "name": "Akamai",
+    "color": "009CDE",
+    "logo": "16_Akamai.png"
+  },
+  {
+    "id": 17,
+    "name": "Cloudflare",
+    "color": "F2750D",
+    "logo": "17_Cloudflare.png"
+  },
+  {
+    "id": 18,
+    "name": "SAP",
+    "color": "38B8FF",
+    "logo": "18_SAP.png"
+  },
+  {
+    "id": 19,
+    "name": "IBM",
+    "color": "063EDF",
+    "logo": "19_IBM.png"
+  },
+  {
+    "id": 20,
+    "name": "Dell Technologies",
+    "color": "0076AE",
+    "logo": "20_Dell_Technologies.png"
+  },
+  {
+    "id": 21,
+    "name": "Netflix",
+    "color": "E50914",
+    "logo": "21_Netflix.png"
+  },
+  {
+    "id": 22,
+    "name": "TikTok",
+    "color": "FE2C55",
+    "logo": "22_TikTok.png"
+  },
+  {
+    "id": 23,
+    "name": "Alibaba Cloud",
+    "color": "FF6A00",
+    "logo": "23_Alibaba_Cloud.png"
+  },
+  {
+    "id": 24,
+    "name": "CoreWeave",
+    "color": "00D4AA",
+    "logo": "24_CoreWeave.png"
+  },
+  {
+    "id": 25,
+    "name": "OpenAI",
+    "color": "0D8769",
+    "logo": "25_OpenAI.png"
+  },
+  {
+    "id": 26,
+    "name": "Anthropic",
+    "color": "D97757",
+    "logo": "26_Anthropic.png"
+  },
+  {
+    "id": 27,
+    "name": "NVIDIA",
+    "color": "76B900",
+    "logo": "27_NVIDIA.png"
+  },
+  {
+    "id": 28,
+    "name": "Apple",
+    "color": "A2AAAD",
+    "logo": "28_Apple.png"
+  },
+  {
+    "id": 29,
+    "name": "Oracle Cloud",
+    "color": "B74030",
+    "logo": "29_Oracle_Cloud.png"
+  },
+  {
+    "id": 30,
+    "name": "Meta",
+    "color": "0467DF",
+    "logo": "30_Meta.png"
+  },
+  {
+    "id": 31,
+    "name": "Google Cloud",
+    "color": "4285F4",
+    "logo": "31_Google_Cloud.png"
+  },
+  {
+    "id": 32,
+    "name": "Microsoft Azure",
+    "color": "005597",
+    "logo": "32_Microsoft_Azure.png"
+  },
+  {
+    "id": 33,
+    "name": "Amazon Web Services",
+    "color": "FF9900",
+    "logo": "33_Amazon_Web_Services.png"
+  }
+]
