@@ -42,11 +42,27 @@ internal static unsafe class PacketColors
     private static TypeIndex _baseColorType;
     private static EntityQuery _query;
     private static EntityManager _em;
+    private static World _world;
     private static int _recoloured;
+
+    // Loading a save tears the ECS World down and builds a new one, which
+    // invalidates the cached EntityQuery/EntityManager and throws. That is
+    // recoverable, so re-initialise instead of giving up; only stop for good
+    // if it keeps failing, which would mean something genuinely wrong.
+    private static int _failures;
+    private static float _retryAt;
+    private const int MaxFailures = 5;
 
     internal static void Tick()
     {
         if (_broken || Mod.Defs.Count == 0) return;
+        if (UnityEngine.Time.realtimeSinceStartup < _retryAt) return;
+
+        // A new World means the cached handles are stale.
+        var current = World.DefaultGameObjectInjectionWorld;
+        if (current == null) return;
+        if (_init && !ReferenceEquals(current, _world)) _init = false;
+
         if (!_init && !TryInit()) return;
 
         try
@@ -92,8 +108,20 @@ internal static unsafe class PacketColors
         }
         catch (Exception e)
         {
-            _broken = true;
-            Mod.Log.Error($"packet recolouring disabled after error: {e.Message}");
+            _init = false;                                   // drop stale handles, rebuild next go
+            _retryAt = UnityEngine.Time.realtimeSinceStartup + 2f;
+            _failures++;
+
+            if (_failures >= MaxFailures)
+            {
+                _broken = true;
+                Mod.Log.Error($"packet recolouring disabled after {_failures} failures: {e.Message}");
+            }
+            else
+            {
+                Mod.Log.Warning($"packet recolouring hiccup ({_failures}/{MaxFailures}), " +
+                                $"reinitialising: {e.Message}");
+            }
         }
     }
 
@@ -106,6 +134,7 @@ internal static unsafe class PacketColors
             var world = World.DefaultGameObjectInjectionWorld;
             if (world == null) return false;                 // not up yet; retry next tick
 
+            _world = world;
             _em = world.EntityManager;
             _packetType = TypeManager.GetTypeIndex(Il2CppType.Of<Il2Cpp.PacketComponent>());
             _baseColorType = TypeManager.GetTypeIndex(
@@ -124,12 +153,18 @@ internal static unsafe class PacketColors
             _query = _em.CreateEntityQuery(types);
 
             _init = true;
+            _failures = 0;
             return true;
         }
         catch (Exception e)
         {
-            _broken = true;
-            Mod.Log.Error($"packet recolouring unavailable: {e}");
+            _failures++;
+            _retryAt = UnityEngine.Time.realtimeSinceStartup + 2f;
+            if (_failures >= MaxFailures)
+            {
+                _broken = true;
+                Mod.Log.Error($"packet recolouring unavailable after {_failures} attempts: {e}");
+            }
             return false;
         }
     }

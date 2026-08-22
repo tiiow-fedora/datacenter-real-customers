@@ -34,6 +34,7 @@ public class Mod : MelonMod
         {
             foreach (var d in CustomerPack.LoadOrCreate(_root)) Defs[d.Id] = d;
             Log.Msg($"loaded {Defs.Count} customer overrides from {_root}");
+            AppLogos.Load();
         }
         catch (Exception e)
         {
@@ -48,6 +49,9 @@ public class Mod : MelonMod
         // Packets spawn continuously and carry their colour per-entity, so this
         // has to run every frame to catch them as they appear.
         PacketColors.Tick();
+        ProbeApps.Tick();
+        ServiceRequestText.Tick();
+        SRProbe.Tick();
 
         // ScriptableObjects can stream in after a scene reports ready, so keep
         // sweeping cheaply until every id in the pack has been seen.

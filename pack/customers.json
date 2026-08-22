@@ -3,204 +3,238 @@
     "id": 0,
     "name": "Xerox",
     "color": "ED1C24",
-    "logo": "00_Xerox.png"
+    "logo": "00_Xerox.png",
+    "originalName": "Bermuda Triangle Backup"
   },
   {
     "id": 1,
     "name": "Ricoh",
     "color": "A01318",
-    "logo": "01_Ricoh.png"
+    "logo": "01_Ricoh.png",
+    "originalName": "Dad Joke Database"
   },
   {
     "id": 2,
     "name": "Canon",
     "color": "700000",
-    "logo": "02_Canon.png"
+    "logo": "02_Canon.png",
+    "originalName": "UFO Download Station"
   },
   {
     "id": 3,
     "name": "HP",
     "color": "0096D6",
-    "logo": "03_HP.png"
+    "logo": "03_HP.png",
+    "originalName": "TaxHeaven"
   },
   {
     "id": 4,
     "name": "HPE",
     "color": "01A982",
-    "logo": "04_HPE.png"
+    "logo": "04_HPE.png",
+    "originalName": "FakeNews Daily"
   },
   {
     "id": 5,
     "name": "Airbnb",
     "color": "FF5A5F",
-    "logo": "05_Airbnb.png"
+    "logo": "05_Airbnb.png",
+    "originalName": "Pollution Plus"
   },
   {
     "id": 6,
     "name": "Discord",
     "color": "5865F2",
-    "logo": "06_Discord.png"
+    "logo": "06_Discord.png",
+    "originalName": "ClimateChange Industries"
   },
   {
     "id": 7,
     "name": "Spotify",
     "color": "28E16A",
-    "logo": "07_Spotify.png"
+    "logo": "07_Spotify.png",
+    "originalName": "Probability Manufacturing"
   },
   {
     "id": 8,
     "name": "Uber",
     "color": "0D4DC4",
-    "logo": "08_Uber.png"
+    "logo": "08_Uber.png",
+    "originalName": "Counterfeit Goods Distribution"
   },
   {
     "id": 9,
     "name": "Salesforce",
     "color": "00A1E0",
-    "logo": "09_Salesforce.png"
+    "logo": "09_Salesforce.png",
+    "originalName": "Madeep"
   },
   {
     "id": 10,
     "name": "Electronic Arts",
     "color": "FF2828",
-    "logo": "10_Electronic_Arts.png"
+    "logo": "10_Electronic_Arts.png",
+    "originalName": "Flat Earth Servers"
   },
   {
     "id": 11,
     "name": "Nintendo",
     "color": "C70010",
-    "logo": "11_Nintendo.png"
+    "logo": "11_Nintendo.png",
+    "originalName": "Wealth Track"
   },
   {
     "id": 12,
     "name": "Epic Games",
     "color": "45A1FF",
-    "logo": "12_Epic_Games.png"
+    "logo": "12_Epic_Games.png",
+    "originalName": "Union Busters"
   },
   {
     "id": 13,
     "name": "Steam",
     "color": "83CCF6",
-    "logo": "13_Steam.png"
+    "logo": "13_Steam.png",
+    "originalName": "Existential Crisis Cloud"
   },
   {
     "id": 14,
     "name": "Roblox",
     "color": "EC5E58",
-    "logo": "14_Roblox.png"
+    "logo": "14_Roblox.png",
+    "originalName": "Ludus"
   },
   {
     "id": 15,
     "name": "Sony",
     "color": "003791",
-    "logo": "15_Sony.png"
+    "logo": "15_Sony.png",
+    "originalName": "Healthcare Denial"
   },
   {
     "id": 16,
     "name": "Akamai",
     "color": "009CDE",
-    "logo": "16_Akamai.png"
+    "logo": "16_Akamai.png",
+    "originalName": "StudentHub"
   },
   {
     "id": 17,
     "name": "Cloudflare",
     "color": "F2750D",
-    "logo": "17_Cloudflare.png"
+    "logo": "17_Cloudflare.png",
+    "originalName": "Houseplant Emotional Support"
   },
   {
     "id": 18,
     "name": "SAP",
     "color": "38B8FF",
-    "logo": "18_SAP.png"
+    "logo": "18_SAP.png",
+    "originalName": "SockFetish Digital"
   },
   {
     "id": 19,
     "name": "IBM",
     "color": "063EDF",
-    "logo": "19_IBM.png"
+    "logo": "19_IBM.png",
+    "originalName": "Midlife Crisis Consulting"
   },
   {
     "id": 20,
     "name": "Dell Technologies",
     "color": "0076AE",
-    "logo": "20_Dell_Technologies.png"
+    "logo": "20_Dell_Technologies.png",
+    "originalName": "SimpeHub Premium"
   },
   {
     "id": 21,
     "name": "Netflix",
     "color": "E50914",
-    "logo": "21_Netflix.png"
+    "logo": "21_Netflix.png",
+    "originalName": "Motivational Sloth Network"
   },
   {
     "id": 22,
     "name": "TikTok",
     "color": "FE2C55",
-    "logo": "22_TikTok.png"
+    "logo": "22_TikTok.png",
+    "originalName": "RoboticsHub"
   },
   {
     "id": 23,
     "name": "Alibaba Cloud",
     "color": "FF6A00",
-    "logo": "23_Alibaba_Cloud.png"
+    "logo": "23_Alibaba_Cloud.png",
+    "originalName": "Make Mie"
   },
   {
     "id": 24,
     "name": "CoreWeave",
     "color": "00D4AA",
-    "logo": "24_CoreWeave.png"
+    "logo": "24_CoreWeave.png",
+    "originalName": "Aero Dynasty"
   },
   {
     "id": 25,
     "name": "OpenAI",
     "color": "0D8769",
-    "logo": "25_OpenAI.png"
+    "logo": "25_OpenAI.png",
+    "originalName": "Standard"
   },
   {
     "id": 26,
     "name": "Anthropic",
     "color": "D97757",
-    "logo": "26_Anthropic.png"
+    "logo": "26_Anthropic.png",
+    "originalName": "Richards and Richards"
   },
   {
     "id": 27,
     "name": "NVIDIA",
     "color": "76B900",
-    "logo": "27_NVIDIA.png"
+    "logo": "27_NVIDIA.png",
+    "originalName": "Dewey Cheatem"
   },
   {
     "id": 28,
     "name": "Apple",
     "color": "A2AAAD",
-    "logo": "28_Apple.png"
+    "logo": "28_Apple.png",
+    "originalName": "AeroSpace"
   },
   {
     "id": 29,
     "name": "Oracle Cloud",
     "color": "B74030",
-    "logo": "29_Oracle_Cloud.png"
+    "logo": "29_Oracle_Cloud.png",
+    "originalName": "Bull and Bearly"
   },
   {
     "id": 30,
     "name": "Meta",
     "color": "0467DF",
-    "logo": "30_Meta.png"
+    "logo": "30_Meta.png",
+    "originalName": "Waseku"
   },
   {
     "id": 31,
     "name": "Google Cloud",
     "color": "4285F4",
-    "logo": "31_Google_Cloud.png"
+    "logo": "31_Google_Cloud.png",
+    "originalName": "Sweatshop Efficiency"
   },
   {
     "id": 32,
     "name": "Microsoft Azure",
     "color": "005597",
-    "logo": "32_Microsoft_Azure.png"
+    "logo": "32_Microsoft_Azure.png",
+    "originalName": "Pyramid Power"
   },
   {
     "id": 33,
     "name": "Amazon Web Services",
     "color": "FF9900",
-    "logo": "33_Amazon_Web_Services.png"
+    "logo": "33_Amazon_Web_Services.png",
+    "originalName": "EvilCorp"
   }
 ]

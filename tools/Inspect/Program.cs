@@ -14,6 +14,15 @@ class P {
     var mlc = new MetadataLoadContext(new PathAssemblyResolver(files));
     var asmName = Environment.GetEnvironmentVariable("ASM") ?? "Assembly-CSharp.dll";
     var asm = mlc.LoadFromAssemblyPath(Path.Combine(dir, asmName));
+    if (a.Length > 1 && a[1] == "--findmethod") {
+      foreach (var t in asm.GetTypes()) {
+        foreach (var m in t.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly)) {
+          if (a.Skip(2).Any(k => m.Name.Contains(k, StringComparison.OrdinalIgnoreCase)))
+            Console.WriteLine($"  {t.FullName}.{m.Name}({string.Join(", ", m.GetParameters().Select(p=>p.ParameterType.Name))}) -> {m.ReturnType.Name}");
+        }
+      }
+      return;
+    }
     if (a.Length > 1 && a[1] == "--list") {
       foreach (var t in asm.GetTypes().Where(x => a.Skip(2).Any(k => x.Name.Contains(k, StringComparison.OrdinalIgnoreCase))).OrderBy(x=>x.FullName))
         Console.WriteLine("  " + t.FullName);

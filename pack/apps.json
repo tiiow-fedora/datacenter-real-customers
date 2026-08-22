@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "name": "Oracle Database",
+    "logo": "00_Oracle_Database.png",
+    "serverType": "RISC"
+  },
+  {
+    "id": 1,
+    "name": "PyTorch",
+    "logo": "01_PyTorch.png",
+    "serverType": "GPU"
+  },
+  {
+    "id": 2,
+    "name": "IBM",
+    "logo": "02_IBM.png",
+    "serverType": "Mainframe"
+  },
+  {
+    "id": 3,
+    "name": "nginx",
+    "logo": "03_nginx.png",
+    "serverType": "System x"
+  },
+  {
+    "id": 4,
+    "name": "SAP",
+    "logo": "04_SAP.png",
+    "serverType": "RISC"
+  },
+  {
+    "id": 5,
+    "name": "TensorFlow",
+    "logo": "05_TensorFlow.png",
+    "serverType": "GPU"
+  },
+  {
+    "id": 6,
+    "name": "Apache Kafka",
+    "logo": "06_Apache_Kafka.png",
+    "serverType": "Mainframe"
+  },
+  {
+    "id": 7,
+    "name": "PostgreSQL",
+    "logo": "07_PostgreSQL.png",
+    "serverType": "System x"
+  },
+  {
+    "id": 8,
+    "name": "Redis",
+    "logo": "08_Redis.png",
+    "serverType": "RISC"
+  },
+  {
+    "id": 9,
+    "name": "NVIDIA",
+    "logo": "09_NVIDIA.png",
+    "serverType": "GPU"
+  }
+]

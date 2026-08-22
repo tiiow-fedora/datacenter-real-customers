@@ -43,6 +43,22 @@ Confirm it worked — the log at `MelonLoader/Logs/` should contain:
 [RealCustomers] loaded 34 customer overrides from ...\UserData\RealCustomers
 ```
 
+## App icons
+
+The ten application workloads are replaced with real datacenter software, driven by `UserData/RealCustomers/apps.json`:
+
+```json
+[ { "id": 0, "name": "Oracle Database", "logo": "00_Oracle_Database.png", "serverType": "RISC" } ]
+```
+
+This one is simple by comparison: `MainGameManager.GetAppLogo(customerID, appID)` is a real method, so a Harmony postfix is all it takes and nothing is written into game data.
+
+> **Only ids 0-9 are apps.** The live `appTypesLogos` array has **eleven** entries and index **10 is `searchApp`** - the UI search icon, not a workload. Overriding it replaces the game's search button. The mod refuses ids outside 0-9 and warns if `apps.json` contains one.
+
+### About `serverType`
+
+Servers come in four colours - blue (RISC), green (GPU), purple (Mainframe), yellow (System x) - and `CustomerBase.appIdToServerType` maps each app to one. The shipped ordering assumes `serverType = appID % 4`, which matches the two mappings observed so far and nothing more. **Treat it as a hypothesis.** The `serverType` field is informational only; if the pairing turns out different, reorder `apps.json` - no rebuild needed. That dictionary is per-CustomerBase and only lists apps that base runs, so it has to be accumulated across bases at runtime rather than read from the assets.
+
 ## Customising
 
 Everything lives in `UserData/RealCustomers/customers.json`. No rebuild needed — edit and restart the game.

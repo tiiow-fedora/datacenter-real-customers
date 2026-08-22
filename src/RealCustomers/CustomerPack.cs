@@ -13,6 +13,13 @@ public sealed class CustomerDef
     [JsonPropertyName("color")] public string Color { get; set; }
     /// <summary>PNG filename inside the pack's <c>logos/</c> folder. Empty keeps the game's own logo.</summary>
     [JsonPropertyName("logo")]  public string Logo { get; set; }
+    /// <summary>
+    /// The customer's stock name. Service request descriptions are baked into
+    /// strings when the request is created and then saved, so requests made
+    /// before this mod (or before a rename) keep the old name forever. Knowing
+    /// the original lets those stored strings be rewritten in place.
+    /// </summary>
+    [JsonPropertyName("originalName")] public string OriginalName { get; set; }
 
     private bool _parsed;
     private Color _cached;
