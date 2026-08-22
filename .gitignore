@@ -8,3 +8,4 @@ obj/
 # local
 *.log
 dist/
+tools/.simple-icons.json

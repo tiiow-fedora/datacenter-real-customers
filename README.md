@@ -79,6 +79,34 @@ Everything lives in `UserData/RealCustomers/customers.json`. No rebuild needed â
 
 Drop an entry to leave that customer untouched. An empty `[]` disables the mod without uninstalling it.
 
+### Swapping in your own company
+
+Two steps, no rebuild:
+
+1. Put a 512x512 PNG in `UserData/RealCustomers/logos/`.
+2. Point that customer's entry at it and restart the game.
+
+```json
+{ "id": 6, "name": "Fastly", "color": "FF282D", "logo": "06_Fastly.png",
+  "originalName": "ClimateChange Industries" }
+```
+
+To keep your logo looking like the rest of the pack (brand mark centred on a white rounded tile), `tools/make_logo.py` builds one for you:
+
+```bash
+pip install pillow resvg-py
+
+python tools/make_logo.py --icon fastly  --out 06_Fastly.png   # Simple Icons, brand colour
+python tools/make_logo.py --vlz  docker  --out 06_Docker.png   # vectorlogo.zone, full colour
+python tools/make_logo.py --file mine.svg --out 06_Mine.png    # your own svg/png/jpg
+```
+
+App icons work identically via `apps.json`; they use a slightly smaller mark, so pass `--fit 0.62`.
+
+**You can replace customers, but not add them.** The game has exactly 34 customer slots (ids 0-33) and 10 app slots; those are baked into its data, and new ids would need new `CustomerItem` ScriptableObjects.
+
+**`originalName` matters.** It is how stale service request text gets rewritten (see below). If you rename a customer *after* requests already exist, set `originalName` to whatever those requests currently say, or they will keep the old name.
+
 ### Customer ids are the difficulty curve
 
 `id` is not cosmetic â€” it is the progression tier the game assigns:
