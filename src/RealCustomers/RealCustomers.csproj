@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RealCustomers</AssemblyName>
     <RootNamespace>RealCustomers</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <EnableDefaultItems>true</EnableDefaultItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Override with:  dotnet build -p:GameDir="D:\path\to\Data Center" -->
@@ -31,6 +31,7 @@
     <Reference Include="Unity.Collections"><HintPath>$(Il2Cpp)\Unity.Collections.dll</HintPath></Reference>
     <Reference Include="Unity.Burst"><HintPath>$(Il2Cpp)\Unity.Burst.dll</HintPath></Reference>
     <Reference Include="Unity.Entities.Graphics"><HintPath>$(Il2Cpp)\Unity.Entities.Graphics.dll</HintPath></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Il2Cpp)\Unity.InputSystem.dll</HintPath></Reference>
   </ItemGroup>
 
   <ItemGroup>

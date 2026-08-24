@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.0", "tiiow-fedora")]
+[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.1", "tiiow-fedora")]
 [assembly: MelonGame("Waseku", "Data Center")]
 
 namespace RealCustomers;
@@ -49,9 +49,7 @@ public class Mod : MelonMod
         // Packets spawn continuously and carry their colour per-entity, so this
         // has to run every frame to catch them as they appear.
         PacketColors.Tick();
-        ProbeApps.Tick();
         ServiceRequestText.Tick();
-        SRProbe.Tick();
 
         // ScriptableObjects can stream in after a scene reports ready, so keep
         // sweeping cheaply until every id in the pack has been seen.
