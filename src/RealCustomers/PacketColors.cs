@@ -53,10 +53,24 @@ internal static unsafe class PacketColors
     private static float _retryAt;
     private const int MaxFailures = 5;
 
+    // Packets are transient DOTS entities spawned continuously during play, so
+    // they can't be pre-coloured - they have to be caught after they spawn. But
+    // catching them every frame is pure waste: rescanning and marshalling every
+    // live packet across the IL2CPP boundary 60+ times a second dominated the
+    // mod's cost. Running at ~12 Hz instead means a new packet wears the stock
+    // colour for at most ~80 ms before it's corrected - invisible on small,
+    // fast orbs - for a fraction of the per-frame cost.
+    private static float _nextRun;
+    private const float Interval = 0.08f;
+
     internal static void Tick()
     {
         if (_broken || Mod.Defs.Count == 0) return;
         if (UnityEngine.Time.realtimeSinceStartup < _retryAt) return;
+
+        // Throttle: correcting packet colour a dozen times a second is plenty.
+        if (UnityEngine.Time.realtimeSinceStartup < _nextRun) return;
+        _nextRun = UnityEngine.Time.realtimeSinceStartup + Interval;
 
         // A new World means the cached handles are stale.
         var current = World.DefaultGameObjectInjectionWorld;

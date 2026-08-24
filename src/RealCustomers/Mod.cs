@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.1", "tiiow-fedora")]
+[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.2", "tiiow-fedora")]
 [assembly: MelonGame("Waseku", "Data Center")]
 
 namespace RealCustomers;
@@ -47,7 +47,8 @@ public class Mod : MelonMod
     public override void OnUpdate()
     {
         // Packets spawn continuously and carry their colour per-entity, so this
-        // has to run every frame to catch them as they appear.
+        // is called every frame - but it self-throttles internally (~12 Hz), so
+        // most frames it returns immediately.
         PacketColors.Tick();
         ServiceRequestText.Tick();
 
