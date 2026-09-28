@@ -2,61 +2,56 @@
   {
     "id": 0,
     "name": "Oracle Database",
-    "logo": "00_Oracle_Database.png",
-    "serverType": "RISC"
+    "logo": "00_Oracle_Database.png"
   },
   {
     "id": 1,
     "name": "PyTorch",
-    "logo": "01_PyTorch.png",
-    "serverType": "GPU"
+    "logo": "01_PyTorch.png"
   },
   {
     "id": 2,
     "name": "IBM",
-    "logo": "02_IBM.png",
-    "serverType": "Mainframe"
+    "logo": "02_IBM.png"
   },
   {
     "id": 3,
     "name": "nginx",
-    "logo": "03_nginx.png",
-    "serverType": "System x"
+    "logo": "03_nginx.png"
   },
   {
     "id": 4,
     "name": "SAP",
-    "logo": "04_SAP.png",
-    "serverType": "RISC"
+    "logo": "04_SAP.png"
   },
   {
     "id": 5,
     "name": "TensorFlow",
-    "logo": "05_TensorFlow.png",
-    "serverType": "GPU"
+    "logo": "05_TensorFlow.png"
   },
   {
     "id": 6,
     "name": "Apache Kafka",
-    "logo": "06_Apache_Kafka.png",
-    "serverType": "Mainframe"
+    "logo": "06_Apache_Kafka.png"
   },
   {
     "id": 7,
     "name": "PostgreSQL",
-    "logo": "07_PostgreSQL.png",
-    "serverType": "System x"
+    "logo": "07_PostgreSQL.png"
   },
   {
     "id": 8,
     "name": "Redis",
-    "logo": "08_Redis.png",
-    "serverType": "RISC"
+    "logo": "08_Redis.png"
   },
   {
     "id": 9,
     "name": "NVIDIA",
-    "logo": "09_NVIDIA.png",
-    "serverType": "GPU"
+    "logo": "09_NVIDIA.png"
+  },
+  {
+    "id": 10,
+    "name": "Elasticsearch",
+    "logo": "10_Elasticsearch.png"
   }
 ]

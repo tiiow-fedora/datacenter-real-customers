@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.2", "tiiow-fedora")]
+[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.3", "tiiow-fedora")]
 [assembly: MelonGame("Waseku", "Data Center")]
 
 namespace RealCustomers;
@@ -42,7 +42,7 @@ public class Mod : MelonMod
         }
     }
 
-    public override void OnSceneWasInitialized(int buildIndex, string sceneName) => Apply();
+    public override void OnSceneWasInitialized(int buildIndex, string sceneName) { Apply(); AppLogos.OnScene(); }
 
     public override void OnUpdate()
     {
@@ -51,6 +51,7 @@ public class Mod : MelonMod
         // most frames it returns immediately.
         PacketColors.Tick();
         ServiceRequestText.Tick();
+        AppLogos.Tick();
 
         // ScriptableObjects can stream in after a scene reports ready, so keep
         // sweeping cheaply until every id in the pack has been seen.

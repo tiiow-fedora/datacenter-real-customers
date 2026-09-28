@@ -1,5 +1,6 @@
 using System.Reflection;
 class P {
+  static string N(Type t) => t.IsGenericType ? t.Name.Split('`')[0] + "<" + string.Join(",", t.GetGenericArguments().Select(N)) + ">" : (t.IsArray ? N(t.GetElementType()) + "[]" : t.Name);
   static void Main(string[] a) {
     var dir = a[0];
     var files = Directory.GetFiles(dir, "*.dll").ToList();
@@ -33,9 +34,9 @@ class P {
       if (t == null) { Console.WriteLine($"### {tn}: NOT FOUND"); continue; }
       Console.WriteLine($"### {t.FullName}  (base {t.BaseType?.Name})");
       foreach (var f in t.GetFields(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static))
-        Console.WriteLine($"    field  {(f.IsStatic?"static ":"")}{f.FieldType.Name} {f.Name}");
+        Console.WriteLine($"    field  {(f.IsStatic?"static ":"")}{N(f.FieldType)} {f.Name}");
       foreach (var m in t.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly))
-        Console.WriteLine($"    method {(m.IsStatic?"static ":"")}{m.ReturnType.Name} {m.Name}({string.Join(", ", m.GetParameters().Select(p=>p.ParameterType.Name+" "+p.Name))})");
+        Console.WriteLine($"    method {(m.IsStatic?"static ":"")}{N(m.ReturnType)} {m.Name}({string.Join(", ", m.GetParameters().Select(p=>N(p.ParameterType)+" "+p.Name))})");
       Console.WriteLine();
     }
   }

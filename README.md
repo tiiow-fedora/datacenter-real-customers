@@ -37,6 +37,8 @@ Data Center/
 
 4. Launch **through Steam**. Launching `Data Center.exe` directly trips Steam's DRM check (`No licenses`).
 
+> **After a game update, the first launch loads no mods.** MelonLoader regenerates its Il2Cpp assemblies on that launch *after* Il2CppAssemblyFixer has already run, so the fresh `UnityEngine.CoreModule.dll` still has its duplicate type and the log says `No Support Module Loaded!`. Just quit and launch again - the fixer repairs the new files on the second launch and everything loads.
+
 Confirm it worked — the log at `MelonLoader/Logs/` should contain:
 
 ```
@@ -45,19 +47,25 @@ Confirm it worked — the log at `MelonLoader/Logs/` should contain:
 
 ## App icons
 
-The ten application workloads are replaced with real datacenter software, driven by `UserData/RealCustomers/apps.json`:
+All eleven application icons are replaced with real datacenter software, driven by `UserData/RealCustomers/apps.json`:
 
 ```json
-[ { "id": 0, "name": "Oracle Database", "logo": "00_Oracle_Database.png", "serverType": "RISC" } ]
+[ { "id": 0, "name": "Oracle Database", "logo": "00_Oracle_Database.png" } ]
 ```
 
-This one is simple by comparison: `MainGameManager.GetAppLogo(customerID, appID)` is a real method, so a Harmony postfix is all it takes and nothing is written into game data.
+`id` is the game's **logo slot**, 0-10: id *i* replaces stock sprite `app{i+1}`, and slot 10 replaces the one named `searchApp` (a magnifying glass - shipped as Elasticsearch).
 
-> **Only ids 0-9 are apps.** The live `appTypesLogos` array has **eleven** entries and index **10 is `searchApp`** - the UI search icon, not a workload. Overriding it replaces the game's search button. The mod refuses ids outside 0-9 and warns if `apps.json` contains one.
+### How the game actually assigns icons
 
-### About `serverType`
+The game does **not** map an app to an icon directly. It picks a logo slot for each customer's app **at random, per save**, and stores the choice in `MainGameManager.assignedAppsLogos` - a `List<Vector3>` of `(customerID, appID, slot)` triples that is also written into your save file. Everything that draws an app icon then reads `appTypesLogos[slot]`: servers, customer-base signs, service-request rows, timed objectives.
 
-Servers come in four colours - blue (RISC), green (GPU), purple (Mainframe), yellow (System x) - and `CustomerBase.appIdToServerType` maps each app to one. The shipped ordering assumes `serverType = appID % 4`, which matches the two mappings observed so far and nothing more. **Treat it as a hypothesis.** The `serverType` field is informational only; if the pairing turns out different, reorder `apps.json` - no rebuild needed. That dictionary is per-CustomerBase and only lists apps that base runs, so it has to be accumulated across bases at runtime rather than read from the assets.
+So the mod swaps the sprites **inside** `appTypesLogos` rather than intercepting any one lookup. Every path then resolves through the game's own assignment to the replacement icon for that slot, and images that were set before the swap are re-pointed by a few bounded sweeps after each scene load. Your save is never touched - only the in-memory sprite array is.
+
+> **Up to v1.2.2 this was broken.** Those versions postfixed `GetAppLogo(customerID, appID)` and returned an icon keyed by `appID`. But `appID` is not the logo slot, so one code path disagreed with the game's assignment, and the paths that index the array or cache an `Image` never called `GetAppLogo` at all. Result: an icon like IBM appeared on some servers and not others. They also refused to touch slot 10, believing `searchApp` was a UI button - a live dump showed 6 of 38 customer apps assigned it, so those apps kept stock art.
+
+### Icons are not tied to server type
+
+A customer's app *k* always runs on server type *k* (blue RISC, green GPU, purple Mainframe, yellow System x), but its logo slot is random - in one save, yellow servers showed slots 1, 3, 5 and 10. Any icon can land on any server type, so there is no meaningful "Oracle belongs on RISC" pairing; order `apps.json` however you like. (Earlier versions carried a `serverType` field and an `appID % 4` pairing hypothesis. Both were wrong; the field is now ignored.)
 
 ## Customising
 
@@ -103,7 +111,7 @@ python tools/make_logo.py --file mine.svg --out 06_Mine.png    # your own svg/pn
 
 App icons work identically via `apps.json`; they use a slightly smaller mark, so pass `--fit 0.62`.
 
-**You can replace customers, but not add them.** The game has exactly 34 customer slots (ids 0-33) and 10 app slots; those are baked into its data, and new ids would need new `CustomerItem` ScriptableObjects.
+**You can replace customers, but not add them.** The game has exactly 34 customer slots (ids 0-33) and 11 app logo slots (ids 0-10); those are baked into its data, and new ids would need new `CustomerItem` ScriptableObjects.
 
 **`originalName` matters.** It is how stale service request text gets rewritten (see below). If you rename a customer *after* requests already exist, set `originalName` to whatever those requests currently say, or they will keep the old name.
 

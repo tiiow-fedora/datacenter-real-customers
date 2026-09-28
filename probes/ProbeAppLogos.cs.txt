@@ -1,0 +1,118 @@
+// TEMPORARY DIAGNOSTIC - DELETE BEFORE RELEASE (see v1.2.1 / issue #1).
+// Question: which app-icon display paths show stock sprites ("appN") versus the
+// mod's ("RealApps_N"), and what does assignedAppsLogos actually contain?
+// Dumps once ~12 s after a scene loads, and again on F8.
+using MelonLoader;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace RealCustomers;
+
+internal static class ProbeAppLogos
+{
+    private static float _at = -1;
+    private static bool _done;
+
+    internal static void OnScene() { _at = Time.realtimeSinceStartup + 30f; _done = false; }
+
+    internal static void Tick()
+    {
+        try { var kb = Keyboard.current; if (kb != null && kb.f8Key.wasPressedThisFrame) { Dump("F8"); return; } } catch { }
+        if (_done || _at < 0 || Time.realtimeSinceStartup < _at) return;
+        _done = true;
+        Dump("auto");
+    }
+
+    private static string Name(UnityEngine.UI.Image img)
+    {
+        if (img == null) return "<no image>";
+        var s = img.sprite;
+        return s == null ? "<null sprite>" : s.name;
+    }
+
+    private static void Dump(string why)
+    {
+        var log = Mod.Log;
+        try
+        {
+            log.Msg($"[appprobe] ===== dump ({why}) =====");
+            var mgm = Il2Cpp.MainGameManager.instance;
+            if (mgm == null) { log.Msg("[appprobe] no MainGameManager"); return; }
+
+            var logos = mgm.appTypesLogos;
+            if (logos != null)
+                for (var i = 0; i < logos.Count; i++)
+                    log.Msg($"[appprobe] appTypesLogos[{i}] = {(logos[i] == null ? "<null>" : logos[i].name)}");
+
+            var asg = mgm.assignedAppsLogos;
+            log.Msg($"[appprobe] assignedAppsLogos count = {(asg == null ? -1 : asg.Count)}");
+            if (asg != null)
+                for (var i = 0; i < asg.Count && i < 80; i++)
+                {
+                    var v = asg[i];
+                    log.Msg($"[appprobe]   asg[{i}] = ({v.x}, {v.y}, {v.z})");
+                }
+
+            int stock = 0, mine = 0, other = 0;
+            void Count(string n)
+            {
+                if (n.StartsWith("RealApps_")) mine++;
+                else if (n.StartsWith("app") && n != "appN") stock++;
+                else other++;
+            }
+
+            var servers = Resources.FindObjectsOfTypeAll<Il2Cpp.Server>();
+            var sn = 0;
+            foreach (var s in servers)
+            {
+                if (s == null || !s.gameObject.scene.IsValid()) continue;
+                var n = Name(s.appLogo);
+                Count(n);
+                if (sn++ < 60)
+                    log.Msg($"[appprobe] server cust={s.GetCustomerID()} appID={s.appID} type={s.serverType} " +
+                            $"logo={n} getAppLogo={SafeGet(mgm, s.GetCustomerID(), s.appID)}");
+            }
+            log.Msg($"[appprobe] servers in scene: {sn}");
+
+            foreach (var b in Resources.FindObjectsOfTypeAll<Il2Cpp.CustomerBase>())
+            {
+                if (b == null || !b.gameObject.scene.IsValid()) continue;
+                var cid = b.customerItem == null ? -1 : b.customerItem.customerID;
+                var arr = b.appsLogos;
+                var parts = new List<string>();
+                if (arr != null)
+                    for (var i = 0; i < arr.Count; i++) { var n = Name(arr[i]); Count(n); parts.Add(n); }
+                var map = new List<string>();
+                if (b.appIdToServerType != null)
+                    foreach (var kv in b.appIdToServerType) map.Add($"{kv.Key}->{kv.Value}");
+                log.Msg($"[appprobe] base cust={cid} appsLogos=[{string.Join(", ", parts)}] appIdToServerType=[{string.Join(" ", map)}]");
+            }
+
+            foreach (var r in Resources.FindObjectsOfTypeAll<Il2Cpp.ServiceRequestRow>())
+            {
+                if (r == null || !r.gameObject.scene.IsValid()) continue;
+                var n = Name(r.imageAppLogo); Count(n);
+                log.Msg($"[appprobe] SR row logo={n}");
+            }
+
+            foreach (var o in Resources.FindObjectsOfTypeAll<Il2Cpp.ObjectiveTimed>())
+            {
+                if (o == null || !o.gameObject.scene.IsValid()) continue;
+                var n = Name(o.appLogo); Count(n);
+                log.Msg($"[appprobe] objective logo={n}");
+            }
+
+            log.Msg($"[appprobe] TOTAL images: modded={mine} stock={stock} other={other}");
+        }
+        catch (Exception e)
+        {
+            log.Warning($"[appprobe] dump failed: {e}");
+        }
+    }
+
+    private static string SafeGet(Il2Cpp.MainGameManager mgm, int cid, int appId)
+    {
+        try { var sp = mgm.GetAppLogo(cid, appId); return sp == null ? "<null>" : sp.name; }
+        catch (Exception e) { return "ERR " + e.GetType().Name; }
+    }
+}
