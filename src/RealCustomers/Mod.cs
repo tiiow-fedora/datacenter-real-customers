@@ -4,7 +4,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.3", "tiiow-fedora")]
+[assembly: MelonInfo(typeof(RealCustomers.Mod), "RealCustomers", "1.2.4", "tiiow-fedora")]
 [assembly: MelonGame("Waseku", "Data Center")]
 
 namespace RealCustomers;

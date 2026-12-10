@@ -12,9 +12,11 @@ Nothing in the game's install is modified. The mod patches the property getters 
 
 | | |
 |---|---|
-| Game | Data Center (Unity 6000.4.12f1, IL2CPP, x64) |
+| Game | Data Center (Unity 6000.6.10f1, IL2CPP, x64). For older game builds use v1.2.3 |
 | Loader | [MelonLoader](https://github.com/LavaGang/MelonLoader/releases) **v0.7.3** or newer |
 | Also needed | [Il2CppAssemblyFixer](https://github.com/mleem97/Il2CppAssemblyFixer) — see below |
+
+> **Warning: stock MelonLoader v0.7.3 does not work on Unity 6000.6 yet.** It fails before any mod loads. Until MelonLoader or Il2CppInterop ships support ([Il2CppInterop PR #298](https://github.com/BepInEx/Il2CppInterop/pull/298) is part of it), you need a patched loader, which this repo does not provide.
 
 > **Il2CppAssemblyFixer is required for _any_ mod to load in this game.**
 > Cpp2IL emits a `UnityEngine.CoreModule.dll` containing a duplicate `<>O` type. MelonLoader fails to load it (`BadImageFormatException: Duplicate type with name '<>O'`), which takes down the Il2Cpp support module and with it every mod — you'll see `No Support Module Loaded!` in the log. The fixer strips the duplicate types on startup. This is a game/toolchain issue, not something this mod causes.
@@ -171,7 +173,7 @@ Two different mechanisms, because the game exposes these three things very diffe
 
 So the mod rewrites the component data instead. Two things are easy to get wrong here, and both cost a debugging round:
 
-**Write the component that actually renders.** A packet entity carries *both* `PacketComponent.color` and `Unity.Rendering.HDRPMaterialPropertyBaseColor`. The first is the gameplay-side value; the renderer reads the second. Writing only `PacketComponent.color` succeeds, changes nothing on screen, and looks like the ECS layer failing when it hasn't. This game is **HDRP**, so it is `HDRPMaterialPropertyBaseColor`, not the `URP…` variant most DOTS examples use. The value is the colour helper's output verbatim — no linear/sRGB conversion.
+**Write the component that actually renders.** A packet entity carries *both* `PacketComponent.color` and `Unity.Rendering.URPMaterialPropertyBaseColor`. The first is the gameplay-side value; the renderer reads the second. Writing only `PacketComponent.color` succeeds, changes nothing on screen, and looks like the ECS layer failing when it hasn't. Since the Unity 6000.6 update the game is **URP** (older builds were HDRP). The value is the colour helper's output verbatim — no linear/sRGB conversion.
 
 **Avoid generics entirely.** The obvious ECS accessors are all generic over the component type, which is a trap under IL2CPP: it is AOT-compiled, so a generic instantiation the game itself never uses may not exist to call at all. Unity.Entities also exposes a fully non-generic path, which is what this uses:
 

@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RealCustomers</AssemblyName>
     <RootNamespace>RealCustomers</RootNamespace>
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
     <EnableDefaultItems>true</EnableDefaultItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Override with:  dotnet build -p:GameDir="D:\path\to\Data Center" -->
@@ -25,7 +25,7 @@
     <Reference Include="Assembly-CSharp">  <HintPath>$(Il2Cpp)\Assembly-CSharp.dll</HintPath></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(Il2Cpp)\UnityEngine.CoreModule.dll</HintPath></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Il2Cpp)\UnityEngine.ImageConversionModule.dll</HintPath></Reference>
-    <Reference Include="Unity.Mathematics"><HintPath>$(Il2Cpp)\Unity.Mathematics.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.MathematicsModule"><HintPath>$(Il2Cpp)\UnityEngine.MathematicsModule.dll</HintPath></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(Il2Cpp)\UnityEngine.UI.dll</HintPath></Reference>
     <Reference Include="Unity.Entities"><HintPath>$(Il2Cpp)\Unity.Entities.dll</HintPath></Reference>
     <Reference Include="Unity.Collections"><HintPath>$(Il2Cpp)\Unity.Collections.dll</HintPath></Reference>

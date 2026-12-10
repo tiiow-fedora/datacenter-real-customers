@@ -18,7 +18,7 @@ namespace RealCustomers;
 ///
 /// So the component data is rewritten instead. Two details matter:
 ///
-/// 1. What renders is <b>HDRPMaterialPropertyBaseColor</b>, the Entities
+/// 1. What renders is <b>URPMaterialPropertyBaseColor</b>, the Entities
 ///    Graphics per-instance material property - NOT PacketComponent.color.
 ///    That field is the gameplay-side value; writing only it changes nothing
 ///    on screen. PacketComponent is still read here for customerId, and kept
@@ -152,7 +152,7 @@ internal static unsafe class PacketColors
             _em = world.EntityManager;
             _packetType = TypeManager.GetTypeIndex(Il2CppType.Of<Il2Cpp.PacketComponent>());
             _baseColorType = TypeManager.GetTypeIndex(
-                Il2CppType.Of<Unity.Rendering.HDRPMaterialPropertyBaseColor>());
+                Il2CppType.Of<Unity.Rendering.URPMaterialPropertyBaseColor>());
 
             if (_packetType.Value == 0 || _baseColorType.Value == 0)
             {
